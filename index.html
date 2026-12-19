@@ -12,12 +12,7 @@
 <meta property="og:title" content="Kisara Wethmin | Data Science Portfolio">
 <meta property="og:description" content="Forecasting, explainable ML pipelines, document retrieval and dashboards by a Data Science undergraduate.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f2236'/%3E%3Ctext x='50' y='66' font-size='44' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EKW%3C/text%3E%3C/svg%3E">
-<script>(function(){
- var root=document.documentElement,pref;
- try{pref=localStorage.getItem('kw-motion')}catch(e){}
- root.classList.add('js');
- if(pref==='off'||(pref!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))root.classList.add('quiet');
-})()</script>
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{--bg:#f7f9fb;--panel:#fff;--ink:#0f2236;--muted:#53667a;--line:#d5dee7;--teal:#0b7f70;--orange:#c85a14;--obs:#8a9bad;--btn:#0f2236;--btnt:#fff;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -112,26 +107,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 .closer span{display:inline-block;color:var(--teal);font-style:italic;white-space:nowrap}
 .finale{display:block;width:min(250px,78%);margin:18px auto 0;color:var(--teal);overflow:visible}
 .finale .wave{stroke-dasharray:1;stroke-dashoffset:0}
-.js:not(.quiet) .closer:not(.in)+.finale .wave{stroke-dashoffset:1}
+.js .closer:not(.in)+.finale .wave{stroke-dashoffset:1}
 .finale .wave{transition:stroke-dashoffset 1.35s ease-out}
-#motion{display:none}
-.js #motion{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--line);padding:9px 12px;border-radius:24px;color:var(--ink);font:600 13px var(--sans);cursor:pointer;order:3}
-#motion:before{content:"";width:8px;height:8px;background:var(--muted);border-radius:50%}
-#motion[aria-pressed=true]:before{background:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 12%,transparent)}
-#motion:hover{border-color:var(--teal)}
-@media(max-width:940px){
- .js #motion{order:0;margin-left:auto}
- .js #menu{display:block;border:1px solid var(--line);color:var(--ink);background:transparent;padding:9px 12px;border-radius:24px;font:600 14px var(--sans)}
- .js #menu[aria-expanded=false]+ul{display:none}
- .js .nav ul{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-}
-@media(max-width:420px){.js .nav{gap:7px}.js #motion,.js #menu{font-size:12px;padding:10px 8px}.closing{padding:26px 0 20px}.finale{margin-top:10px}}
+@media(max-width:420px){.js .nav{gap:7px}.js #menu{font-size:12px;padding:10px 8px}.closing{padding:26px 0 20px}.finale{margin-top:10px}}
 @media (max-width:1000px){.checks{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.checks{grid-template-columns:1fr}}
 @media (max-width:820px){.hero,.intro,.case,.contact{grid-template-columns:1fr}.hero{gap:32px;padding-top:24px}.lab li{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.case{gap:20px}}
-html.quiet *,html.quiet *::before,html.quiet *::after{animation:none!important;transition:none!important}
-html.quiet{scroll-behavior:auto}.quiet .replay,.quiet .prog{display:none}.quiet .case h3:before{clip-path:none!important;background:none!important}
-.quiet .case h3{translate:none!important}
 .filters[hidden],.lab li[hidden]{display:none}
 .lab h3{overflow-wrap:anywhere}
 .chart .tick{font-size:14px}
@@ -226,6 +207,61 @@ footer{gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.hl+.hl{margin-left:.06em}}
 
 
+.hero{padding:clamp(32px,3.9vw,58px) 0;gap:5%;grid-template-columns:1.32fr 1fr}
+h1{font-size:clamp(66px,7.4vw,94px);line-height:.98}
+.hero p{font-size:clamp(16px,1.3vw,18px);margin-top:20px;max-width:53ch}
+.hero .actions{margin-top:23px}
+.eyebrow{margin-bottom:15px}
+.portrait{max-width:384px}
+.portrait img{border-radius:24px 28% 24px 28%}
+.portrait:after{right:-21px;width:26px;height:37%;bottom:5%}
+.proof{display:grid;grid-template-columns:1.15fr 1fr 1fr;border-top:1px solid var(--line);padding:27px 0 32px}
+.proof a{display:flex;flex-direction:column;gap:9px;padding:0 clamp(18px,2.2vw,32px);font-size:15px;line-height:1.5;color:var(--muted);text-decoration:none}
+.proof a:first-child{padding-left:0}
+.proof a:last-child{padding-right:0}
+.proof a+a{border-left:1px solid var(--line)}
+.proof strong{font:600 clamp(22px,2vw,27px)/1.13 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.proof a:hover strong,.proof a:focus-visible strong{color:var(--teal)}
+.project-key{display:flex;align-items:center;justify-content:space-between;font:600 12px/1.3 Consolas,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--teal)}
+.project-key span{font:20px/1 var(--sans)}
+.mini,.more{margin-top:auto;padding-top:8px}
+.more{color:var(--teal);font-weight:600;font-size:14px}
+.mini{font-size:12.5px;font-variant-numeric:tabular-nums}
+.meter{display:grid;grid-template-columns:54px 1fr 36px;gap:9px;align-items:center;text-align:right}
+.meter i{height:6px;background:var(--orange);border-radius:4px}
+.meter:last-child i{background:var(--teal);width:68%}
+article[id]{scroll-margin-top:12px}
+@media(max-width:960px){.hero{grid-template-columns:1fr 40%}.hero .actions{gap:8px}.hero .btn{padding:10px 12px;font-size:14px}.hero .gitlink{margin:0}.proof a{font-size:14px}.proof strong{font-size:21px}}
+@media(max-width:760px){
+ .hero{gap:24px;padding:26px 0 32px}
+ .portrait{width:min(62%,260px)}
+ h1{font-size:clamp(36px,11.4vw,76px)}
+ .hero p{margin:14px auto 0;max-width:43ch}
+ .hero .actions{margin-top:16px}
+ .proof{grid-template-columns:1fr;gap:0;padding:0}
+ .proof a,.proof a+a{padding:21px 0;border-left:0;gap:6px}
+ .proof a+a{border-top:1px solid var(--line)}
+ .proof strong{font-size:24px}
+ .mini{max-width:410px}
+}
+@media(max-width:360px){.hero .btn{font-size:13px;padding:10px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hl>span,.late,.ln,.bar span{animation:none!important}
+ .btn:hover,.check:hover{transform:none!important}
+ .case h3{translate:none}
+ .arrive{animation:fade .34s ease-out backwards}
+ .js .side:before{transform:none;transition:none}
+ .finale .wave{transition:none}
+ .legend .replay{display:none}
+}
+
+
+
+.compare:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;color:var(--muted)}
+.compare select{max-width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px}
+#benchmarkNote{font-size:13px;color:var(--muted);margin:8px 0}
+@media(prefers-reduced-motion:no-preference){#modelBar{transition:width .45s ease}}
 </style>
 </head>
 <body id="top">
@@ -234,17 +270,27 @@ footer{gap:12px;flex-wrap:wrap}
 <div class="wrap">
 <header><nav class="nav" aria-label="Main">
 <a class="brand" href="#top" aria-label="Kisara Wethmin, home">KW<span>.</span></a>
-<button type="button" id="motion" aria-pressed="false">Animations off</button>
 <button id="menu" aria-controls="links" aria-expanded="false">Menu ☰</button>
 <ul id="links"><li><a href="#about">Who I am</a></li><li><a href="#featured">Case studies</a></li><li><a href="#method">How I work</a></li><li><a href="#lab">Project lab</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact ↗</a></li></ul></nav></header>
 <main id="main">
 <div class="hero">
 <div class="identity"><div class="eyebrow"><i></i> Open to internships</div>
 <h1><span class="hl"><span>Kisara</span></span> <span class="hl"><span>Wethmin</span></span></h1>
-<p class="late">I’m a data science undergraduate in Sri Lanka. I build forecasts and explore what patterns in biological data can tell us.</p>
-<div class="actions late"><a class="btn" href="#featured">Explore my work ↓</a><a class="btn ghost" href="Kisara-Wethmin-CV.pdf" download>Download CV</a><a class="gitlink" href="https://github.com/Kisara00555">GitHub ↗</a></div></div>
+<p class="late">Data science undergraduate at NSBM Green University, Sri Lanka. I use Python, SQL and R to forecast traffic, study gene expression and explain model predictions.</p>
+<div class="actions late"><a class="btn" href="#featured">View case studies ↓</a><a class="btn ghost" href="Kisara-Wethmin-CV.pdf" download>Download CV</a><a class="gitlink" href="https://github.com/Kisara00555">GitHub ↗</a></div></div>
 <div class="portrait"><img src="kisara.jpg" width="480" height="480" alt="Kisara Wethmin" fetchpriority="high">
 </div>
+</div>
+<div class="proof" role="navigation" aria-label="Selected project results">
+<a href="#trafficpulse"><span class="project-key">TrafficPulse <span>↘</span></span><strong>32% lower forecast error</strong>
+<span>Tree model vs. weekday/hour baseline over 6,533 test hours.</span>
+<span class="mini"><span>Mean absolute error · vehicles/hour</span><span class="meter">Baseline <i></i>272.9</span><span class="meter">Model <i></i>185.6</span></span></a>
+<a href="#outlets"><span class="project-key">Data Storm v7.0 <span>↘</span></span><strong>20,000+ outlets</strong>
+<span>Our finalist team used XGBoost and SHAP to plan how to allocate LKR 5 million in Sri Lanka.</span>
+<span class="more">Explore the allocation model →</span></a>
+<a href="#funding"><span class="project-key">Startup funding <span>↘</span></span><strong>Search inside PDFs</strong>
+<span>A retrieval assistant that finds relevant passages in funding documents using embeddings and ChromaDB.</span>
+<span class="more">See how retrieval works →</span></a>
 </div>
 <section id="about" aria-labelledby="about-h">
 <div><h2 id="about-h">Who I am</h2><svg class="helix" viewBox="0 0 320 92" aria-hidden="true"><circle cx="6" cy="46.0" r="3.0" fill="var(--teal)"/><circle cx="6" cy="46.0" r="1.0" fill="var(--orange)"/><path d="M6 46.0V46.0" stroke="currentColor" opacity=".23"/><circle cx="13" cy="48.6" r="3.0" fill="var(--teal)"/><circle cx="13" cy="43.4" r="1.0" fill="var(--orange)"/><circle cx="20" cy="51.3" r="2.9" fill="var(--teal)"/><circle cx="20" cy="40.7" r="1.1" fill="var(--orange)"/><path d="M20 40.7V51.3" stroke="currentColor" opacity=".23"/><circle cx="27" cy="53.9" r="2.8" fill="var(--teal)"/><circle cx="27" cy="38.1" r="1.2" fill="var(--orange)"/><circle cx="34" cy="56.2" r="2.6" fill="var(--teal)"/><circle cx="34" cy="35.8" r="1.4" fill="var(--orange)"/><path d="M34 35.8V56.2" stroke="currentColor" opacity=".23"/><circle cx="41" cy="58.2" r="2.4" fill="var(--teal)"/><circle cx="41" cy="33.8" r="1.6" fill="var(--orange)"/><circle cx="48" cy="59.7" r="2.2" fill="var(--teal)"/><circle cx="48" cy="32.3" r="1.8" fill="var(--orange)"/><path d="M48 32.3V59.7" stroke="currentColor" opacity=".23"/><circle cx="55" cy="60.5" r="2.0" fill="var(--teal)"/><circle cx="55" cy="31.5" r="2.0" fill="var(--orange)"/><circle cx="62" cy="60.6" r="1.8" fill="var(--teal)"/><circle cx="62" cy="31.4" r="2.2" fill="var(--orange)"/><path d="M62 31.4V60.6" stroke="currentColor" opacity=".23"/><circle cx="69" cy="59.9" r="1.6" fill="var(--teal)"/><circle cx="69" cy="32.1" r="2.4" fill="var(--orange)"/><circle cx="76" cy="58.4" r="1.4" fill="var(--teal)"/><circle cx="76" cy="33.6" r="2.6" fill="var(--orange)"/><path d="M76 33.6V58.4" stroke="currentColor" opacity=".23"/><circle cx="83" cy="56.2" r="1.2" fill="var(--teal)"/><circle cx="83" cy="35.8" r="2.8" fill="var(--orange)"/><circle cx="90" cy="53.3" r="1.1" fill="var(--teal)"/><circle cx="90" cy="38.7" r="2.9" fill="var(--orange)"/><path d="M90 38.7V53.3" stroke="currentColor" opacity=".23"/><circle cx="97" cy="49.9" r="1.0" fill="var(--teal)"/><circle cx="97" cy="42.1" r="3.0" fill="var(--orange)"/><circle cx="104" cy="46.0" r="1.0" fill="var(--teal)"/><circle cx="104" cy="46.0" r="3.0" fill="var(--orange)"/><path d="M104 46.0V46.0" stroke="currentColor" opacity=".23"/><circle cx="111" cy="41.9" r="1.0" fill="var(--teal)"/><circle cx="111" cy="50.1" r="3.0" fill="var(--orange)"/><circle cx="118" cy="37.9" r="1.1" fill="var(--teal)"/><circle cx="118" cy="54.1" r="2.9" fill="var(--orange)"/><path d="M118 54.1V37.9" stroke="currentColor" opacity=".23"/><circle cx="125" cy="34.0" r="1.2" fill="var(--teal)"/><circle cx="125" cy="58.0" r="2.8" fill="var(--orange)"/><circle cx="132" cy="30.6" r="1.4" fill="var(--teal)"/><circle cx="132" cy="61.4" r="2.6" fill="var(--orange)"/><path d="M132 61.4V30.6" stroke="currentColor" opacity=".23"/><circle cx="139" cy="27.9" r="1.6" fill="var(--teal)"/><circle cx="139" cy="64.1" r="2.4" fill="var(--orange)"/><circle cx="146" cy="25.9" r="1.8" fill="var(--teal)"/><circle cx="146" cy="66.1" r="2.2" fill="var(--orange)"/><path d="M146 66.1V25.9" stroke="currentColor" opacity=".23"/><circle cx="153" cy="24.9" r="2.0" fill="var(--teal)"/><circle cx="153" cy="67.1" r="2.0" fill="var(--orange)"/><circle cx="160" cy="25.0" r="2.2" fill="var(--teal)"/><circle cx="160" cy="67.0" r="1.8" fill="var(--orange)"/><path d="M160 67.0V25.0" stroke="currentColor" opacity=".23"/><circle cx="167" cy="26.2" r="2.4" fill="var(--teal)"/><circle cx="167" cy="65.8" r="1.6" fill="var(--orange)"/><circle cx="174" cy="28.4" r="2.6" fill="var(--teal)"/><circle cx="174" cy="63.6" r="1.4" fill="var(--orange)"/><path d="M174 63.6V28.4" stroke="currentColor" opacity=".23"/><circle cx="181" cy="31.7" r="2.8" fill="var(--teal)"/><circle cx="181" cy="60.3" r="1.2" fill="var(--orange)"/><circle cx="188" cy="35.8" r="2.9" fill="var(--teal)"/><circle cx="188" cy="56.2" r="1.1" fill="var(--orange)"/><path d="M188 56.2V35.8" stroke="currentColor" opacity=".23"/><circle cx="195" cy="40.7" r="3.0" fill="var(--teal)"/><circle cx="195" cy="51.3" r="1.0" fill="var(--orange)"/><circle cx="202" cy="46.0" r="3.0" fill="var(--teal)"/><circle cx="202" cy="46.0" r="1.0" fill="var(--orange)"/><path d="M202 46.0V46.0" stroke="currentColor" opacity=".23"/><circle cx="209" cy="51.5" r="3.0" fill="var(--teal)"/><circle cx="209" cy="40.5" r="1.0" fill="var(--orange)"/><circle cx="216" cy="57.0" r="2.9" fill="var(--teal)"/><circle cx="216" cy="35.0" r="1.1" fill="var(--orange)"/><path d="M216 35.0V57.0" stroke="currentColor" opacity=".23"/><circle cx="223" cy="62.1" r="2.8" fill="var(--teal)"/><circle cx="223" cy="29.9" r="1.2" fill="var(--orange)"/><circle cx="230" cy="66.5" r="2.6" fill="var(--teal)"/><circle cx="230" cy="25.5" r="1.4" fill="var(--orange)"/><path d="M230 25.5V66.5" stroke="currentColor" opacity=".23"/><circle cx="237" cy="70.1" r="2.4" fill="var(--teal)"/><circle cx="237" cy="21.9" r="1.6" fill="var(--orange)"/><circle cx="244" cy="72.5" r="2.2" fill="var(--teal)"/><circle cx="244" cy="19.5" r="1.8" fill="var(--orange)"/><path d="M244 19.5V72.5" stroke="currentColor" opacity=".23"/><circle cx="251" cy="73.7" r="2.0" fill="var(--teal)"/><circle cx="251" cy="18.3" r="2.0" fill="var(--orange)"/><circle cx="258" cy="73.4" r="1.8" fill="var(--teal)"/><circle cx="258" cy="18.6" r="2.2" fill="var(--orange)"/><path d="M258 18.6V73.4" stroke="currentColor" opacity=".23"/><circle cx="265" cy="71.8" r="1.6" fill="var(--teal)"/><circle cx="265" cy="20.2" r="2.4" fill="var(--orange)"/><circle cx="272" cy="68.7" r="1.4" fill="var(--teal)"/><circle cx="272" cy="23.3" r="2.6" fill="var(--orange)"/><path d="M272 23.3V68.7" stroke="currentColor" opacity=".23"/><circle cx="279" cy="64.4" r="1.2" fill="var(--teal)"/><circle cx="279" cy="27.6" r="2.8" fill="var(--orange)"/><circle cx="286" cy="59.0" r="1.1" fill="var(--teal)"/><circle cx="286" cy="33.0" r="2.9" fill="var(--orange)"/><path d="M286 33.0V59.0" stroke="currentColor" opacity=".23"/><circle cx="293" cy="52.8" r="1.0" fill="var(--teal)"/><circle cx="293" cy="39.2" r="3.0" fill="var(--orange)"/><circle cx="300" cy="46.0" r="1.0" fill="var(--teal)"/><circle cx="300" cy="46.0" r="3.0" fill="var(--orange)"/><path d="M300 46.0V46.0" stroke="currentColor" opacity=".23"/><circle cx="307" cy="39.0" r="1.0" fill="var(--teal)"/><circle cx="307" cy="53.0" r="3.0" fill="var(--orange)"/><circle cx="314" cy="32.2" r="1.1" fill="var(--teal)"/><circle cx="314" cy="59.8" r="2.9" fill="var(--orange)"/><path d="M314 59.8V32.2" stroke="currentColor" opacity=".23"/></svg></div>
@@ -253,31 +299,35 @@ footer{gap:12px;flex-wrap:wrap}
 <p>When I work with a new dataset, I start by checking what’s missing. Then I test whether a model can beat a simple rule and look closely at where it fails.</p></div>
 </section>
 <section id="featured" aria-labelledby="featured-h">
-<div class="intro"><h2 id="featured-h">Case studies</h2><p>A forecast, a competition-finalist pipeline, a retrieval system and a team demo.</p></div>
-<article class="case lead"><div><h3>TrafficPulse</h3><p class="kind">Forecasting, AI-assisted learning project</p>
+<div class="intro"><h2 id="featured-h">Case studies</h2><p>From hourly traffic counts to retail video, each project starts with a decision the data could inform.</p></div>
+<article id="trafficpulse" class="case lead"><div><h3>TrafficPulse</h3><p class="kind">Forecasting, AI-assisted learning project</p>
 <p>Can recent traffic counts beat a weekday-and-hour average? The pipeline checks for missing hours and duplicate timestamps, builds lag features, tests for data leakage and evaluates forecasts in time order.</p>
 <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Data validation</li></ul>
-<div class="side"><h4>What the result supports</h4><p>The model beat the baseline on a historical holdout at one station. Coverage varied by hour, and the demo replays historical data.</p><a href="https://github.com/Kisara00555/trafficpulse">Code and replay demo ↗</a></div></div><figure class="chart" aria-labelledby="chart-cap">
+<div class="side"><h4>What the result supports</h4><p>The tree model cut average absolute error from 272.9 to 185.6 vehicles per hour at one station. Its 90% prediction intervals covered only 78.4% of observations at 22:00.</p><a href="https://github.com/Kisara00555/trafficpulse">Code and replay demo ↗</a></div></div><figure class="chart" aria-labelledby="chart-cap">
 <ul class="legend"><li><button type="button" class="lg" aria-pressed="true" data-line="o"><i style="background:var(--obs)"></i>Observed traffic</button></li><li><button type="button" class="lg" aria-pressed="true" data-line="b"><i style="background:var(--orange)"></i>Weekday/hour average</button></li><li><button type="button" class="lg" aria-pressed="true" data-line="m"><i style="background:var(--teal)"></i>Forecast model</button></li><li style="margin-left:auto"><button type="button" class="lg replay" id="replay">Replay</button></li></ul>
 <svg viewBox="0 0 520 280" role="img" aria-label="Illustrative chart of hourly traffic over a day. The forecast model line follows observed traffic more closely than the weekday and hour average.">
 <line class="axis" x1="40" y1="244" x2="500" y2="244"/>
 <g class="tick" text-anchor="middle"><text x="40" y="264">00:00</text><text x="160" y="264">06:00</text><text x="280" y="264">12:00</text><text x="400" y="264">18:00</text></g>
 <path class="ln o" pathLength="1" d="M40.0,202.0 L50.0,200.2 L60.0,200.3 L70.0,206.2 L80.0,229.1 L90.0,205.1 L100.0,201.2 L110.0,187.4 L120.0,186.4 L130.0,202.3 L140.0,171.3 L150.0,151.7 L160.0,107.6 L170.0,83.6 L180.0,87.3 L190.0,67.5 L200.0,74.6 L210.0,59.6 L220.0,72.8 L230.0,110.3 L240.0,125.0 L250.0,153.2 L260.0,135.0 L270.0,131.7 L280.0,141.7 L290.0,140.1 L300.0,157.6 L310.0,125.2 L320.0,104.4 L330.0,86.9 L340.0,69.3 L350.0,81.4 L360.0,53.7 L370.0,46.9 L380.0,43.9 L390.0,57.3 L400.0,109.5 L410.0,124.8 L420.0,151.5 L430.0,154.9 L440.0,163.1 L450.0,200.2 L460.0,203.2 L470.0,218.8 L480.0,200.9 L490.0,190.3 L500.0,209.5"/><path class="ln b" pathLength="1" d="M40.0,204.8 L50.0,204.7 L60.0,204.6 L70.0,204.3 L80.0,204.0 L90.0,203.6 L100.0,202.9 L110.0,201.7 L120.0,199.7 L130.0,196.2 L140.0,190.1 L150.0,180.3 L160.0,165.8 L170.0,146.8 L180.0,124.8 L190.0,103.2 L200.0,86.3 L210.0,77.7 L220.0,78.8 L230.0,88.4 L240.0,103.1 L250.0,118.7 L260.0,132.1 L270.0,141.7 L280.0,147.3 L290.0,149.5 L300.0,149.0 L310.0,146.0 L320.0,140.1 L330.0,131.1 L340.0,118.7 L350.0,103.8 L360.0,88.2 L370.0,74.8 L380.0,66.6 L390.0,66.0 L400.0,74.0 L410.0,89.4 L420.0,109.7 L430.0,131.5 L440.0,152.0 L450.0,169.1 L460.0,182.1 L470.0,191.0 L480.0,196.8 L490.0,200.3 L500.0,202.3"/><path class="ln m" pathLength="1" d="M40.0,204.2 L50.0,202.9 L60.0,202.8 L70.0,206.8 L80.0,222.6 L90.0,205.4 L100.0,202.1 L110.0,191.3 L120.0,188.7 L130.0,196.7 L140.0,170.3 L150.0,150.3 L160.0,111.8 L170.0,87.4 L180.0,83.6 L190.0,66.1 L200.0,70.8 L210.0,63.1 L220.0,77.3 L230.0,108.9 L240.0,124.2 L250.0,147.5 L260.0,137.0 L270.0,135.7 L280.0,142.7 L290.0,140.7 L300.0,151.1 L310.0,125.5 L320.0,106.8 L330.0,89.5 L340.0,71.7 L350.0,75.3 L360.0,52.6 L370.0,47.1 L380.0,47.2 L390.0,61.4 L400.0,104.8 L410.0,123.1 L420.0,149.1 L430.0,157.8 L440.0,168.3 L450.0,197.7 L460.0,201.9 L470.0,214.2 L480.0,202.5 L490.0,195.5 L500.0,209.2"/>
 </svg>
-<div class="read"><b><span id="pct">32.0</span>% lower forecast error</b>
-<div class="row"><span>Weekday/hour baseline</span><div class="bar" aria-hidden="true"><span style="width:100%;background:var(--orange)"></span></div><span>272.9</span></div>
-<div class="row"><span>TrafficPulse model</span><div class="bar" aria-hidden="true"><span style="width:68%;background:var(--teal)"></span></div><span>185.6</span></div>
-<p class="cap" id="chart-cap">The lines illustrate a typical day. The bars show measured mean absolute error in vehicles per hour across 6,533 hours at one I-94 station, Jan–Sep 2018. Lower is better. <a href="https://github.com/Kisara00555/trafficpulse/blob/main/docs/HOLDOUT_RESULTS.md">See the evaluation</a></p></div>
+<div class="read">
+<label class="compare" hidden>Compare model against
+<select id="benchmark"><option value="day">Weekday/hour average</option><option value="week">Same hour last week</option></select></label>
+<b><span id="pct">32.0</span>% lower forecast error</b>
+<div class="row"><span id="baseName">Weekday/hour average</span><div class="bar" aria-hidden="true"><span style="width:100%;background:var(--orange)"></span></div><span id="baseValue">272.9</span></div>
+<div class="row"><span>TrafficPulse model</span><div class="bar" aria-hidden="true"><span id="modelBar" style="width:68%;background:var(--teal)"></span></div><span>185.6</span></div>
+<p id="benchmarkNote" aria-live="polite">The baseline averages past counts for each weekday and hour.</p>
+<p class="cap" id="chart-cap">The curves are illustrative. The bars show measured mean absolute error in vehicles per hour across 6,533 hours at one I-94 station, Jan–Sep 2018. Lower is better. <a href="https://github.com/Kisara00555/trafficpulse/blob/main/docs/HOLDOUT_RESULTS.md">See the evaluation</a></p></div>
 </figure></article>
-<article class="case"><div><h3>Outlet Intelligence Engine</h3><p class="kind">Machine learning, Data Storm v7.0 finalist team</p>
+<article id="outlets" class="case"><div><h3>Outlet Intelligence Engine</h3><p class="kind">Machine learning, Data Storm v7.0 finalist team</p>
 <p>A pipeline for a beverage manufacturer’s 20,000+ traditional trade outlets across Sri Lanka. Data moves through Bronze, Silver and Gold layers. An XGBoost ensemble predicts outlet demand and SHAP explains it, OpenStreetMap points of interest add location features, and a LKR 5M budget optimiser allocates spend across Western Province outlets.</p>
 <ul class="tags"><li>Python</li><li>XGBoost</li><li>SHAP</li><li>OpenStreetMap</li></ul></div>
 <div class="side"><h4>Context and credit</h4><p>Team Data Drifters reached the finals of Data Storm v7.0, organised by Octave and John Keells Group. Built with S Kaarthiraghav and K A D P Kumarapeli. The team delivered predictions, a web app, a technical report and a pitch deck.</p></div></article>
-<article class="case"><div><h3>Startup Funding RAG Assistant</h3><p class="kind">Document retrieval, coursework</p>
+<article id="funding" class="case"><div><h3>Startup Funding RAG Assistant</h3><p class="kind">Document retrieval, coursework</p>
 <p>A prototype that extracts text from PDFs, retrieves relevant passages with embeddings and ChromaDB, and exposes the workflow through FastAPI.</p>
 <ul class="tags"><li>Python</li><li>FastAPI</li><li>ChromaDB</li></ul></div>
-<div class="side"><h4>Where to look</h4><p>The repository covers the architecture and code.</p><a href="https://github.com/Kisara00555/DS-in-Python">Architecture and code</a></div></article>
-<article class="case"><div><h3>AisleSense</h3><p class="kind">Applied AI, Team Everguard</p>
+<div class="side"><h4>Where to look</h4><p>Follow a funding question from PDF extraction to passage retrieval and the FastAPI response.</p><a href="https://github.com/Kisara00555/DS-in-Python">Architecture and code</a></div></article>
+<article id="aislesense" class="case"><div><h3>AisleSense</h3><p class="kind">Applied AI, Team Everguard</p>
 <p>A retail demo with local pose processing on a recorded clip, a staff review interface and simulated lighting based on aisle occupancy.</p>
 <ul class="tags"><li>MediaPipe</li><li>FastAPI</li><li>SQLite</li></ul></div>
 <div class="side"><h4>Team project</h4><p>Built with Team Everguard. The credits page names everyone.</p><a href="https://github.com/Kisara00555/AisleSense">Demo repository</a><br><a href="https://github.com/Kisara00555/AisleSense/blob/main/ATTRIBUTION.md">Team credits</a></div></article>
@@ -348,7 +398,7 @@ c.textContent='Showing '+n+(n===1?' project':' projects');});});})();
 </script>
 <script>
 (function(){
-var rm=document.documentElement.classList.contains('quiet'),p=document.getElementById('prog'),t=false,pct=document.getElementById('pct');
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,p=document.getElementById('prog'),t=false,pct=document.getElementById('pct');
 var motion=matchMedia('(prefers-reduced-motion: reduce)');
 var helix=document.querySelector('.helix'),dots=helix.querySelectorAll('circle'),rungs=helix.querySelectorAll('path');
 var cases=Array.from(document.querySelectorAll('.case'));
@@ -363,11 +413,14 @@ function turnHelix(angle){
 }
 function up(){
  t=false;
- if(rm)return;
  var h=document.documentElement,v=h.clientHeight,m=h.scrollHeight-v;
  var box=helix.getBoundingClientRect(),bounds=cases.map(function(el){return el.getBoundingClientRect()});
  p.style.transform='scaleX('+clamp(m>0?h.scrollTop/m:0)+')';
- if(box.bottom>0&&box.top<v)turnHelix(2*Math.PI*(v-box.top)/(v+box.height));
+ if(box.bottom>0&&box.top<v){
+  var phase=(v-box.top)/(v+box.height);
+  if(!rm)turnHelix(2*Math.PI*phase);
+  helix.style.opacity=rm?String(.55+.45*Math.sin(Math.PI*phase)):'1';
+ }
  bounds.forEach(function(b,i){
   var progress=clamp((v*.88-b.top)/(v*.58+Math.min(b.height*.3,v*.22)));
   if(cases[i].style.getPropertyValue('--read')!==String(progress))cases[i].style.setProperty('--read',progress);
@@ -378,42 +431,44 @@ if('ResizeObserver' in window)new ResizeObserver(up).observe(document.body);
 
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(up)}},{passive:true});up();
 [].forEach.call(document.querySelectorAll('.lg[data-line]'),function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.querySelector('.ln.'+b.getAttribute('data-line')).classList.toggle('off',!on)})});
-var run=0;function count(){if(rm)return;var id=++run,s=null;pct.textContent='0.0';setTimeout(function(){requestAnimationFrame(function f(ts){if(id!==run)return;if(!s)s=ts;var k=Math.min((ts-s)/1300,1);pct.textContent=(32*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})},1500)}
+var run=0,gain=32;
+var benchmark=document.getElementById('benchmark');
+benchmark.parentElement.hidden=false;
+function compare(){
+ var weekly=benchmark.value==='week',base=weekly?337.4:272.9;
+ gain=weekly?100*(1-185.6/base):32;
+ run++;
+ pct.textContent=gain.toFixed(1);
+ document.getElementById('baseValue').textContent=base.toFixed(1);
+ document.getElementById('baseName').textContent=weekly?'Same hour last week':'Weekday/hour average';
+ document.getElementById('modelBar').style.width=(100-gain)+'%';
+ document.getElementById('benchmarkNote').textContent=weekly?
+ '45.0% lower error. If the prior week’s count was missing, this baseline used the weekday/hour average.':
+ '32.0% lower error. The baseline averages past counts for each weekday and hour.';
+}
+benchmark.addEventListener('change',compare);
+if(benchmark.value==='week')compare();
+function count(){if(rm)return;var id=++run,s=null;pct.textContent='0.0';setTimeout(function(){requestAnimationFrame(function f(ts){if(id!==run)return;if(!s)s=ts;var k=Math.min((ts-s)/1300,1);pct.textContent=(gain*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})},1500)}
 var menu=document.getElementById('menu'),links=document.getElementById('links');
 function toggleMenu(open){menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close \u00d7':'Menu \u2630'}
 menu.addEventListener('click',function(){toggleMenu(menu.getAttribute('aria-expanded')!=='true')});
 links.addEventListener('click',function(){toggleMenu(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}});
-var motionButton=document.getElementById('motion'),reveal;
-function syncMotion(){
- document.documentElement.classList.toggle('quiet',rm);
- motionButton.setAttribute('aria-pressed',String(!rm));
- motionButton.textContent=rm?'Animations off':'Animations on';
- if(reveal)reveal.disconnect();
- if(rm){run++;pct.textContent='32.0';return}
- up();
+var reveal;
  if('IntersectionObserver' in window){
  reveal=new IntersectionObserver(function(entries){entries.forEach(function(entry){
- if(rm||!entry.isIntersecting)return;
+ if(!entry.isIntersecting)return;
  var el=entry.target;reveal.unobserve(el);
- if(el.matches('.chart')){document.getElementById('replay').click()}
+ if(el.matches('.chart')){if(!rm&&run===0)document.getElementById('replay').click()}
  else el.classList.add('arrive');
  })},{threshold:.08});
  document.querySelectorAll('.check').forEach(function(e,i){e.style.setProperty('--lag',i*65+'ms')});
  document.querySelectorAll('#about>div,.intro,.case,.chart,.check,.skills,.contact,.closing').forEach(function(e){reveal.observe(e)});
 }
 
-}
 document.getElementById('replay').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.ln,.bar span'),function(e){e.style.animation='none';void e.getBoundingClientRect();e.style.animation=''});count()});
-syncMotion();
-motionButton.addEventListener('click',function(){
- rm=!rm;
- try{localStorage.setItem('kw-motion',rm?'off':'on')}catch(e){}
- syncMotion();
-});
 if(motion.addEventListener)motion.addEventListener('change',function(){
- try{if(localStorage.getItem('kw-motion'))return}catch(e){}
- rm=motion.matches;syncMotion();
+ rm=motion.matches;run++;pct.textContent=gain.toFixed(1);up();
 });
 var sides=document.querySelectorAll('.side,.closer');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.4});[].forEach.call(sides,function(x){io.observe(x)})}else{[].forEach.call(sides,function(x){x.classList.add('in')})}
