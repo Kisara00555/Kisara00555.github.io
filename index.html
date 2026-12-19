@@ -324,7 +324,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(up)}},{
 [].forEach.call(document.querySelectorAll('.lg[data-line]'),function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.querySelector('.ln.'+b.getAttribute('data-line')).classList.toggle('off',!on)})});
 var run=0;function count(){if(rm)return;var id=++run,s=null;pct.textContent='0.0';setTimeout(function(){requestAnimationFrame(function f(ts){if(id!==run)return;if(!s)s=ts;var k=Math.min((ts-s)/1300,1);pct.textContent=(32*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})},1500)}
 var menu=document.getElementById('menu'),links=document.getElementById('links');
-function toggleMenu(open){menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close Ã—':'Menu â˜°'}
+function toggleMenu(open){menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close \u00d7':'Menu \u2630'}
 menu.addEventListener('click',function(){toggleMenu(menu.getAttribute('aria-expanded')!=='true')});
 links.addEventListener('click',function(){toggleMenu(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}});
