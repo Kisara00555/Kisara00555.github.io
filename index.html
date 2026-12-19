@@ -6,6 +6,8 @@
 <title>Kisara Wethmin | Data Science Portfolio</title>
 <meta name="description" content="Kisara Wethmin, Data Science undergraduate. Forecasting, explainable ML pipelines, document retrieval and dashboards.">
 <meta name="theme-color" content="#0f2236">
+<link rel="canonical" href="https://kisara00555.github.io/">
+<meta property="og:image" content="https://kisara00555.github.io/kisara.jpg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kisara Wethmin | Data Science Portfolio">
 <meta property="og:description" content="Forecasting, explainable ML pipelines, document retrieval and dashboards by a Data Science undergraduate.">
@@ -96,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 .check:hover{transform:translateY(-3px);border-color:var(--teal)}.check[open]{border-color:var(--teal)}
 .check summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:10px;font-family:var(--serif);font-size:19px;line-height:1.25;font-weight:700}
 .check summary::-webkit-details-marker{display:none}
-.check summary::after{content:"See where it bit";font:600 14px var(--sans);color:var(--teal)}
+.check summary::after{content:"View example +";font:600 14px var(--sans);color:var(--teal)}
 .check[open] summary::after{content:"Hide"}
 .n{font:700 13px var(--sans);color:var(--teal);letter-spacing:.08em}
 .check p{margin:12px 0 0;font-size:15px;color:var(--muted)}
@@ -119,22 +121,121 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   .legend{gap:8px 14px}
   .legend li:last-child{margin-left:0!important}
 }
+:root{--bg:#faf9f4;--ink:#112d31;--btn:#112d31;--muted:#455e60;--line:#d1dcd6;--teal:#006e64;--orange:#c75327;--serif:Georgia,"Times New Roman",serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1c20;--panel:#13292e;--ink:#f5f5eb;--btn:#e5f5ea;--muted:#b7cdcb;--teal:#6be4c8;--orange:#ffa475;--line:#30484a}}
+.wrap{width:min(1100px,90%)}
+.nav{padding:18px 0;border-bottom:1px solid var(--line)}
+.nav .brand{font:bold 32px var(--serif);color:var(--ink);letter-spacing:-2px}
+.brand span{color:var(--orange)}
+.nav ul{gap:12px clamp(16px,2.5vw,36px);align-items:center}
+.nav ul a{color:var(--ink);font-weight:500}
+.nav li:last-child a,.nav a:hover{color:var(--teal);text-decoration:underline}
+#menu{display:none}
+.hero{grid-template-columns:1.15fr 1fr;gap:6%;padding:clamp(48px,6vw,88px) 0}
+.eyebrow{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);display:flex;align-items:center;gap:11px;margin-bottom:22px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px color-mix(in srgb,var(--teal) 12%,transparent);margin-left:5px}
+h1{font-size:clamp(68px,9.1vw,114px);letter-spacing:-.065em;line-height:.98;font-weight:400}
+.hl{padding:0 .08em .12em 0;margin-bottom:-.12em}
+.hl+ .hl{font-style:italic;color:var(--teal)}
+.hero p{font-size:clamp(17px,1.45vw,20px);max-width:44ch;margin-top:26px}
+.btn{border-radius:32px;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.portrait{width:90%;max-width:408px;position:relative;justify-self:center;isolation:isolate}
+.portrait img{display:block;width:100%;height:auto;border-radius:50% 50% 12px 12px}
+.portrait:before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1px solid var(--teal);border-radius:50% 50% 14px 14px;z-index:-1}
+.portrait:after{content:"";position:absolute;right:-6%;bottom:3%;height:52%;width:26%;background:radial-gradient(var(--teal) 1.4px,transparent 1.5px) 0 0/13px 13px;z-index:-2}
+.portrait svg{position:absolute;bottom:-4%;left:-8%;width:116%;fill:#ffab68;stroke:var(--ink);stroke-width:1}
+.portrait path{fill:none;stroke:#ff9850;stroke-width:3;stroke-linecap:round}
+h2{font-size:clamp(36px,4.2vw,56px);letter-spacing:-.045em;font-weight:400}
+section{padding:clamp(42px,5.5vw,76px) 0}
+#about{display:grid;grid-template-columns:1fr 1.7fr;gap:6%}
+#about p{margin:0 0 16px;color:var(--muted)}
+#about p:first-child{font:clamp(22px,2.1vw,29px)/1.35 var(--serif);color:var(--ink)}
+.helix{display:block;width:min(90%,290px);margin-top:22px}
+.intro{margin-bottom:32px}
+.case{counter-increment:project}
+.case h3{font-size:clamp(27px,3vw,36px);letter-spacing:-.03em}
+.case h3:before{content:"0" counter(project) " / 04";display:block;font:600 13px Consolas,monospace;color:var(--teal);letter-spacing:.09em;margin-bottom:14px}
+.lead{grid-template-columns:1fr 1.15fr;align-items:center}
+.lead .side{margin-top:26px}
+.cap{font-size:14px}
+.check summary:after{margin-top:auto}
+footer{gap:12px;flex-wrap:wrap}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr 42%;gap:4%}
+ .lead{grid-template-columns:1fr}
+ .hero .btn{padding:10px 14px;font-size:14px}
+ #about{gap:24px}
+ .intro{grid-template-columns:1fr;gap:12px}
+ .chart{width:100%;max-width:600px;justify-self:center}
+}
+@media(max-width:760px){
+ .js #menu{display:block;border:1px solid var(--line);color:var(--ink);background:transparent;padding:10px 15px;border-radius:24px;font:600 15px var(--sans)}
+ .nav ul{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .nav a{display:block;padding:5px 0}
+ .js #menu[aria-expanded=false]+ul{display:none}
+ .nav{padding:10px 0}
+ .hero{display:flex;flex-direction:column-reverse;gap:36px;padding:34px 0 44px;text-align:center}
+ .portrait{width:min(68%,285px)}
+ .eyebrow,.hero .actions{justify-content:center}
+ .eyebrow{margin-bottom:14px}
+ h1{font-size:clamp(36px,11.4vw,76px)}
+ .hl,.hl>span{display:inline;padding:0;margin:0}
+ .hero p{margin:18px auto 0}
+ .hero .actions{margin-top:20px;gap:8px}
+ .hero .btn{font-size:14px;padding:10px 12px}
+ #about{display:block}
+ #about>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+ .helix{width:35%;margin:0}
+ .contact{gap:0}
+}
+@media(max-width:480px){.wrap{width:90%}.chart{padding:14px}.case,.case>div,.chart{min-width:0}.row{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+ .portrait path,.helix.in{animation:trace 1.4s ease-out backwards}
+ .portrait path{stroke-dasharray:1}
+ @keyframes trace{from{stroke-dashoffset:1;clip-path:inset(0 100% 0 0)}to{stroke-dashoffset:0;clip-path:inset(0)}}
+ .arrive{animation:enter .65s cubic-bezier(.2,.7,.2,1) backwards}
+ @keyframes enter{from{opacity:0;transform:translateY(22px)}}
+ .check.arrive{animation-delay:var(--lag,0ms)}
+}
+@media print{*{animation:none!important}.nav,#menu,.prog,.filters,.replay{display:none!important}.case,.chart,.check{break-inside:avoid}}
+.hero .actions{align-items:center}.gitlink{font-size:15px;font-weight:600;margin-left:6px}.lead .cap{margin:14px 0 0;color:var(--muted)}
+@media(max-width:480px){.hero .gitlink{flex-basis:100%;margin:5px 0 0}}
+@media(max-width:360px){.hero .btn{font-size:13px;padding:10px}}
+@media(max-width:760px){.hl+.hl{margin-left:.06em}}
+
+
 </style>
 </head>
-<body>
+<body id="top">
 <div class="prog" id="prog" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-<header><nav class="nav" aria-label="Main"><a class="brand" href="#top" id="top">Kisara Wethmin</a>
-<ul><li><a href="#method">How I work</a></li><li><a href="#featured">Case studies</a></li><li><a href="#lab">Project lab</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li><li><a href="https://github.com/Kisara00555">GitHub</a></li></ul></nav></header>
+<header><nav class="nav" aria-label="Main">
+<a class="brand" href="#top" aria-label="Kisara Wethmin, home">KW<span>.</span></a>
+<button id="menu" aria-controls="links" aria-expanded="false">Menu ☰</button>
+<ul id="links"><li><a href="#about">Who I am</a></li><li><a href="#featured">Case studies</a></li><li><a href="#method">How I work</a></li><li><a href="#lab">Project lab</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact ↗</a></li></ul></nav></header>
 <main id="main">
 <div class="hero">
-<div>
-<h1><span class="hl"><span>What can the data</span></span> <span class="hl"><span>actually tell us?</span></span></h1>
-<p class="late">I’m Kisara, a Data Science undergraduate at NSBM Green University. I check messy data before trusting it, make models beat an honest baseline, and explain what they learned. My interests include bioinformatics, cheminformatics, AI and machine learning.</p>
-<div class="actions late"><a class="btn" href="#featured">Read the case studies</a><a class="btn ghost" href="Kisara-Wethmin-CV.pdf" download>Download my CV</a></div>
+<div class="identity"><div class="eyebrow"><i></i> Open to internships</div>
+<h1><span class="hl"><span>Kisara</span></span> <span class="hl"><span>Wethmin</span></span></h1>
+<p class="late">I’m a data science undergraduate in Sri Lanka. I build forecasts and explore what patterns in biological data can tell us.</p>
+<div class="actions late"><a class="btn" href="#featured">Explore my work ↓</a><a class="btn ghost" href="Kisara-Wethmin-CV.pdf" download>Download CV</a><a class="gitlink" href="https://github.com/Kisara00555">GitHub ↗</a></div></div>
+<div class="portrait"><img src="kisara.jpg" width="480" height="480" alt="Kisara Wethmin" fetchpriority="high">
+<svg viewBox="0 0 440 130" aria-hidden="true"><path pathLength="1" d="M5 105 C68 100 78 34 142 75 S209 127 265 84 S336 118 430 14"/><circle cx="142" cy="75" r="6"/><circle cx="265" cy="84" r="6"/><circle cx="430" cy="14" r="6"/></svg></div>
 </div>
-<figure class="chart" aria-labelledby="chart-cap">
+<section id="about" aria-labelledby="about-h">
+<div><h2 id="about-h">Who I am</h2><svg class="helix" viewBox="0 0 320 92" aria-hidden="true"><circle cx="6" cy="46.0" r="3.0" fill="var(--teal)"/><circle cx="6" cy="46.0" r="1.0" fill="var(--orange)"/><path d="M6 46.0V46.0" stroke="currentColor" opacity=".23"/><circle cx="13" cy="48.6" r="3.0" fill="var(--teal)"/><circle cx="13" cy="43.4" r="1.0" fill="var(--orange)"/><circle cx="20" cy="51.3" r="2.9" fill="var(--teal)"/><circle cx="20" cy="40.7" r="1.1" fill="var(--orange)"/><path d="M20 40.7V51.3" stroke="currentColor" opacity=".23"/><circle cx="27" cy="53.9" r="2.8" fill="var(--teal)"/><circle cx="27" cy="38.1" r="1.2" fill="var(--orange)"/><circle cx="34" cy="56.2" r="2.6" fill="var(--teal)"/><circle cx="34" cy="35.8" r="1.4" fill="var(--orange)"/><path d="M34 35.8V56.2" stroke="currentColor" opacity=".23"/><circle cx="41" cy="58.2" r="2.4" fill="var(--teal)"/><circle cx="41" cy="33.8" r="1.6" fill="var(--orange)"/><circle cx="48" cy="59.7" r="2.2" fill="var(--teal)"/><circle cx="48" cy="32.3" r="1.8" fill="var(--orange)"/><path d="M48 32.3V59.7" stroke="currentColor" opacity=".23"/><circle cx="55" cy="60.5" r="2.0" fill="var(--teal)"/><circle cx="55" cy="31.5" r="2.0" fill="var(--orange)"/><circle cx="62" cy="60.6" r="1.8" fill="var(--teal)"/><circle cx="62" cy="31.4" r="2.2" fill="var(--orange)"/><path d="M62 31.4V60.6" stroke="currentColor" opacity=".23"/><circle cx="69" cy="59.9" r="1.6" fill="var(--teal)"/><circle cx="69" cy="32.1" r="2.4" fill="var(--orange)"/><circle cx="76" cy="58.4" r="1.4" fill="var(--teal)"/><circle cx="76" cy="33.6" r="2.6" fill="var(--orange)"/><path d="M76 33.6V58.4" stroke="currentColor" opacity=".23"/><circle cx="83" cy="56.2" r="1.2" fill="var(--teal)"/><circle cx="83" cy="35.8" r="2.8" fill="var(--orange)"/><circle cx="90" cy="53.3" r="1.1" fill="var(--teal)"/><circle cx="90" cy="38.7" r="2.9" fill="var(--orange)"/><path d="M90 38.7V53.3" stroke="currentColor" opacity=".23"/><circle cx="97" cy="49.9" r="1.0" fill="var(--teal)"/><circle cx="97" cy="42.1" r="3.0" fill="var(--orange)"/><circle cx="104" cy="46.0" r="1.0" fill="var(--teal)"/><circle cx="104" cy="46.0" r="3.0" fill="var(--orange)"/><path d="M104 46.0V46.0" stroke="currentColor" opacity=".23"/><circle cx="111" cy="41.9" r="1.0" fill="var(--teal)"/><circle cx="111" cy="50.1" r="3.0" fill="var(--orange)"/><circle cx="118" cy="37.9" r="1.1" fill="var(--teal)"/><circle cx="118" cy="54.1" r="2.9" fill="var(--orange)"/><path d="M118 54.1V37.9" stroke="currentColor" opacity=".23"/><circle cx="125" cy="34.0" r="1.2" fill="var(--teal)"/><circle cx="125" cy="58.0" r="2.8" fill="var(--orange)"/><circle cx="132" cy="30.6" r="1.4" fill="var(--teal)"/><circle cx="132" cy="61.4" r="2.6" fill="var(--orange)"/><path d="M132 61.4V30.6" stroke="currentColor" opacity=".23"/><circle cx="139" cy="27.9" r="1.6" fill="var(--teal)"/><circle cx="139" cy="64.1" r="2.4" fill="var(--orange)"/><circle cx="146" cy="25.9" r="1.8" fill="var(--teal)"/><circle cx="146" cy="66.1" r="2.2" fill="var(--orange)"/><path d="M146 66.1V25.9" stroke="currentColor" opacity=".23"/><circle cx="153" cy="24.9" r="2.0" fill="var(--teal)"/><circle cx="153" cy="67.1" r="2.0" fill="var(--orange)"/><circle cx="160" cy="25.0" r="2.2" fill="var(--teal)"/><circle cx="160" cy="67.0" r="1.8" fill="var(--orange)"/><path d="M160 67.0V25.0" stroke="currentColor" opacity=".23"/><circle cx="167" cy="26.2" r="2.4" fill="var(--teal)"/><circle cx="167" cy="65.8" r="1.6" fill="var(--orange)"/><circle cx="174" cy="28.4" r="2.6" fill="var(--teal)"/><circle cx="174" cy="63.6" r="1.4" fill="var(--orange)"/><path d="M174 63.6V28.4" stroke="currentColor" opacity=".23"/><circle cx="181" cy="31.7" r="2.8" fill="var(--teal)"/><circle cx="181" cy="60.3" r="1.2" fill="var(--orange)"/><circle cx="188" cy="35.8" r="2.9" fill="var(--teal)"/><circle cx="188" cy="56.2" r="1.1" fill="var(--orange)"/><path d="M188 56.2V35.8" stroke="currentColor" opacity=".23"/><circle cx="195" cy="40.7" r="3.0" fill="var(--teal)"/><circle cx="195" cy="51.3" r="1.0" fill="var(--orange)"/><circle cx="202" cy="46.0" r="3.0" fill="var(--teal)"/><circle cx="202" cy="46.0" r="1.0" fill="var(--orange)"/><path d="M202 46.0V46.0" stroke="currentColor" opacity=".23"/><circle cx="209" cy="51.5" r="3.0" fill="var(--teal)"/><circle cx="209" cy="40.5" r="1.0" fill="var(--orange)"/><circle cx="216" cy="57.0" r="2.9" fill="var(--teal)"/><circle cx="216" cy="35.0" r="1.1" fill="var(--orange)"/><path d="M216 35.0V57.0" stroke="currentColor" opacity=".23"/><circle cx="223" cy="62.1" r="2.8" fill="var(--teal)"/><circle cx="223" cy="29.9" r="1.2" fill="var(--orange)"/><circle cx="230" cy="66.5" r="2.6" fill="var(--teal)"/><circle cx="230" cy="25.5" r="1.4" fill="var(--orange)"/><path d="M230 25.5V66.5" stroke="currentColor" opacity=".23"/><circle cx="237" cy="70.1" r="2.4" fill="var(--teal)"/><circle cx="237" cy="21.9" r="1.6" fill="var(--orange)"/><circle cx="244" cy="72.5" r="2.2" fill="var(--teal)"/><circle cx="244" cy="19.5" r="1.8" fill="var(--orange)"/><path d="M244 19.5V72.5" stroke="currentColor" opacity=".23"/><circle cx="251" cy="73.7" r="2.0" fill="var(--teal)"/><circle cx="251" cy="18.3" r="2.0" fill="var(--orange)"/><circle cx="258" cy="73.4" r="1.8" fill="var(--teal)"/><circle cx="258" cy="18.6" r="2.2" fill="var(--orange)"/><path d="M258 18.6V73.4" stroke="currentColor" opacity=".23"/><circle cx="265" cy="71.8" r="1.6" fill="var(--teal)"/><circle cx="265" cy="20.2" r="2.4" fill="var(--orange)"/><circle cx="272" cy="68.7" r="1.4" fill="var(--teal)"/><circle cx="272" cy="23.3" r="2.6" fill="var(--orange)"/><path d="M272 23.3V68.7" stroke="currentColor" opacity=".23"/><circle cx="279" cy="64.4" r="1.2" fill="var(--teal)"/><circle cx="279" cy="27.6" r="2.8" fill="var(--orange)"/><circle cx="286" cy="59.0" r="1.1" fill="var(--teal)"/><circle cx="286" cy="33.0" r="2.9" fill="var(--orange)"/><path d="M286 33.0V59.0" stroke="currentColor" opacity=".23"/><circle cx="293" cy="52.8" r="1.0" fill="var(--teal)"/><circle cx="293" cy="39.2" r="3.0" fill="var(--orange)"/><circle cx="300" cy="46.0" r="1.0" fill="var(--teal)"/><circle cx="300" cy="46.0" r="3.0" fill="var(--orange)"/><path d="M300 46.0V46.0" stroke="currentColor" opacity=".23"/><circle cx="307" cy="39.0" r="1.0" fill="var(--teal)"/><circle cx="307" cy="53.0" r="3.0" fill="var(--orange)"/><circle cx="314" cy="32.2" r="1.1" fill="var(--teal)"/><circle cx="314" cy="59.8" r="2.9" fill="var(--orange)"/><path d="M314 59.8V32.2" stroke="currentColor" opacity=".23"/></svg></div>
+<div><p>I’m studying for a BSc (Hons) in Data Science at NSBM Green University, with graduation expected in 2028. I’m especially interested in bioinformatics and cheminformatics.</p>
+<p>In <a href="https://github.com/Kisara00555/gene-expression-cancer-classification">my gene expression project</a>, I explored whether a model could distinguish cancer samples from normal tissue using patterns in gene activity.</p>
+<p>When I work with a new dataset, I start by checking what’s missing. Then I test whether a model can beat a simple rule and look closely at where it fails.</p></div>
+</section>
+<section id="featured" aria-labelledby="featured-h">
+<div class="intro"><h2 id="featured-h">Case studies</h2><p>A forecast, a competition-finalist pipeline, a retrieval system and a team demo.</p></div>
+<article class="case lead"><div><h3>TrafficPulse</h3><p class="kind">Forecasting, AI-assisted learning project</p>
+<p>Can recent traffic counts beat a weekday-and-hour average? The pipeline checks for missing hours and duplicate timestamps, builds lag features, tests for data leakage and evaluates forecasts in time order.</p>
+<ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Data validation</li></ul>
+<div class="side"><h4>What the result supports</h4><p>The model beat the baseline on a historical holdout at one station. Coverage varied by hour, and the demo replays historical data.</p><a href="https://github.com/Kisara00555/trafficpulse">Code and replay demo ↗</a></div></div><figure class="chart" aria-labelledby="chart-cap">
 <ul class="legend"><li><button type="button" class="lg" aria-pressed="true" data-line="o"><i style="background:var(--obs)"></i>Observed traffic</button></li><li><button type="button" class="lg" aria-pressed="true" data-line="b"><i style="background:var(--orange)"></i>Weekday/hour average</button></li><li><button type="button" class="lg" aria-pressed="true" data-line="m"><i style="background:var(--teal)"></i>Forecast model</button></li><li style="margin-left:auto"><button type="button" class="lg replay" id="replay">Replay</button></li></ul>
 <svg viewBox="0 0 520 280" role="img" aria-label="Illustrative chart of hourly traffic over a day. The forecast model line follows observed traffic more closely than the weekday and hour average.">
 <line class="axis" x1="40" y1="244" x2="500" y2="244"/>
@@ -144,26 +245,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <div class="read"><b><span id="pct">32.0</span>% lower forecast error</b>
 <div class="row"><span>Weekday/hour baseline</span><div class="bar" aria-hidden="true"><span style="width:100%;background:var(--orange)"></span></div><span>272.9</span></div>
 <div class="row"><span>TrafficPulse model</span><div class="bar" aria-hidden="true"><span style="width:68%;background:var(--teal)"></span></div><span>185.6</span></div>
-<p class="cap" id="chart-cap">The chart shows the shape of the idea and is illustrative. The numbers are the real holdout result: mean absolute error in vehicles per hour, lower is better, 6,533 observed hours at one I-94 station, Jan–Sep 2018. <a href="https://github.com/Kisara00555/trafficpulse/blob/main/docs/HOLDOUT_RESULTS.md">See the evaluation</a></p></div>
-</figure>
-</div>
-
-<section id="method" aria-labelledby="method-h">
-<div class="intro"><h2 id="method-h">Four questions before I trust a result</h2><p>Every project below had to survive these. Open a card to see where each one bit.</p></div>
-<div class="checks">
-<details class="check"><summary><span class="n">01</span>Is the data complete?</summary><p>TrafficPulse found 11,976 absent hourly slots and 5,445 timestamps with more than one row before a single model was trained.</p></details>
-<details class="check"><summary><span class="n">02</span>Could the model be peeking?</summary><p>Every input stops at least two hours before the hour being forecast, and the final holdout stayed locked until the very end.</p></details>
-<details class="check"><summary><span class="n">03</span>Does it beat a boring baseline?</summary><p>A weekday and hour average scored 272.9 vehicles/hour of error. The model scored 185.6 on the same holdout.</p></details>
-<details class="check"><summary><span class="n">04</span>Can I explain it, and where does it fail?</summary><p>SHAP explains the outlet model in Data Storm. TrafficPulse admits its 90% ranges covered 90.6% of hours overall but only 78.4% at 22:00.</p></details>
-</div>
-</section>
-
-<section id="featured" aria-labelledby="featured-h">
-<div class="intro"><h2 id="featured-h">Case studies</h2><p>A forecast, a competition-finalist pipeline, a retrieval system and a team demo.</p></div>
-<article class="case"><div><h3>TrafficPulse</h3><p class="kind">Forecasting, AI-assisted learning project</p>
-<p>Can recent traffic counts beat a weekday-and-hour average? The pipeline checks for missing hours and duplicate timestamps, builds lag features, tests for data leakage and evaluates forecasts in time order.</p>
-<ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Data validation</li></ul></div>
-<div class="side"><h4>What the result supports</h4><p>The model beat the baseline on a historical holdout at one station. Coverage varied by hour, and the demo replays historical data.</p><a href="https://github.com/Kisara00555/trafficpulse">Code and replay demo</a></div></article>
+<p class="cap" id="chart-cap">The lines illustrate a typical day. The bars show measured mean absolute error in vehicles per hour across 6,533 hours at one I-94 station, Jan–Sep 2018. Lower is better. <a href="https://github.com/Kisara00555/trafficpulse/blob/main/docs/HOLDOUT_RESULTS.md">See the evaluation</a></p></div>
+</figure></article>
 <article class="case"><div><h3>Outlet Intelligence Engine</h3><p class="kind">Machine learning, Data Storm v7.0 finalist team</p>
 <p>A pipeline for a beverage manufacturer’s 20,000+ traditional trade outlets across Sri Lanka. Data moves through Bronze, Silver and Gold layers. An XGBoost ensemble predicts outlet demand and SHAP explains it, OpenStreetMap points of interest add location features, and a LKR 5M budget optimiser allocates spend across Western Province outlets.</p>
 <ul class="tags"><li>Python</li><li>XGBoost</li><li>SHAP</li><li>OpenStreetMap</li></ul></div>
@@ -176,6 +259,16 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <p>A retail demo with local pose processing on a recorded clip, a staff review interface and simulated lighting based on aisle occupancy.</p>
 <ul class="tags"><li>MediaPipe</li><li>FastAPI</li><li>SQLite</li></ul></div>
 <div class="side"><h4>Team project</h4><p>Built with Team Everguard. The credits page names everyone.</p><a href="https://github.com/Kisara00555/AisleSense">Demo repository</a><br><a href="https://github.com/Kisara00555/AisleSense/blob/main/ATTRIBUTION.md">Team credits</a></div></article>
+</section>
+
+<section id="method" aria-labelledby="method-h">
+<div class="intro"><h2 id="method-h">Four questions before I trust a result</h2><p>Open a question to see what I checked in TrafficPulse and our Data Storm project.</p></div>
+<div class="checks">
+<details class="check"><summary><span class="n">01</span>Is the data complete?</summary><p>TrafficPulse found 11,976 absent hourly slots and 5,445 timestamps with more than one row before a single model was trained.</p></details>
+<details class="check"><summary><span class="n">02</span>Could the model be peeking?</summary><p>Every input stops at least two hours before the hour being forecast, and the final holdout stayed locked until the very end.</p></details>
+<details class="check"><summary><span class="n">03</span>Does it beat a boring baseline?</summary><p>A weekday and hour average scored 272.9 vehicles/hour of error. The model scored 185.6 on the same holdout.</p></details>
+<details class="check"><summary><span class="n">04</span>Can I explain it, and where does it fail?</summary><p>SHAP explains the outlet model in Data Storm. TrafficPulse admits its 90% ranges covered 90.6% of hours overall but only 78.4% at 22:00.</p></details>
+</div>
 </section>
 
 <section id="lab" aria-labelledby="lab-h">
@@ -208,12 +301,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 </section>
 
 <section id="contact" class="contact" aria-labelledby="contact-h">
-<div><img class="me" src="kisara.jpg" alt="Photo of Kisara Wethmin" width="140" height="140" hidden onload="this.hidden=false"><h2 id="contact-h">Let’s talk about data.</h2><p>I work on forecasting, explainable machine learning and retrieval, and I’m drawn to bioinformatics and cheminformatics. If you have messy data and an honest question, send it over. I’m available from late December 2026 or early January 2027. BSc (Hons) in Data Science at NSBM Green University, expected 2028.</p></div>
+<div><h2 id="contact-h">Let’s talk about data.</h2><p>I’m looking for a data internship starting in late December 2026 or early January 2027. If your team works on forecasting, analytics or computational biology, I’d love to hear from you.</p></div>
 <div class="actions"><a class="btn" href="mailto:kwethmin005@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/kisara-wethmin-0608a2382/">LinkedIn</a><a class="btn ghost" href="Kisara-Wethmin-CV.pdf" download>Download CV</a></div>
 </section>
 <div class="closing"><p class="closer" id="closer">Let the data speak. <span>Then cross-examine it.</span></p></div>
 </main>
-<footer><span>Kisara Wethmin, Sri Lanka</span><a href="#top">Back to top</a></footer>
+<footer><span>Kisara Wethmin, Sri Lanka</span><a href="https://github.com/Kisara00555">GitHub ↗</a><a href="#top">Back to top</a></footer>
 </div>
 <script>
 (function(){var g=document.querySelector('.filters'),items=[].slice.call(document.querySelectorAll('.lab li')),b=[].slice.call(g.querySelectorAll('button')),c=document.getElementById('count');
@@ -229,8 +322,24 @@ var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,p=document.getElem
 function up(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;p.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';t=false}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(up)}},{passive:true});up();
 [].forEach.call(document.querySelectorAll('.lg[data-line]'),function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.querySelector('.ln.'+b.getAttribute('data-line')).classList.toggle('off',!on)})});
-function count(){if(rm)return;var s=null;pct.textContent='0.0';setTimeout(function(){requestAnimationFrame(function f(ts){if(!s)s=ts;var k=Math.min((ts-s)/1300,1);pct.textContent=(32*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})},1500)}
-count();
+var run=0;function count(){if(rm)return;var id=++run,s=null;pct.textContent='0.0';setTimeout(function(){requestAnimationFrame(function f(ts){if(id!==run)return;if(!s)s=ts;var k=Math.min((ts-s)/1300,1);pct.textContent=(32*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})},1500)}
+var menu=document.getElementById('menu'),links=document.getElementById('links');
+function toggleMenu(open){menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close Ã—':'Menu â˜°'}
+menu.addEventListener('click',function(){toggleMenu(menu.getAttribute('aria-expanded')!=='true')});
+links.addEventListener('click',function(){toggleMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}});
+if(!rm&&'IntersectionObserver' in window){
+ var reveal=new IntersectionObserver(function(entries){entries.forEach(function(entry){
+ if(!entry.isIntersecting)return;
+ var el=entry.target;reveal.unobserve(el);
+ if(el.matches('.chart')){document.getElementById('replay').click()}
+ else if(el.matches('.helix'))el.classList.add('in');
+ else el.classList.add('arrive');
+ })},{threshold:.08});
+ document.querySelectorAll('.check').forEach(function(e,i){e.style.setProperty('--lag',i*65+'ms')});
+ document.querySelectorAll('#about>div,.helix,.intro,.case,.chart,.check,.skills,.contact,.closing').forEach(function(e){reveal.observe(e)});
+}
+
 document.getElementById('replay').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.ln,.bar span'),function(e){e.style.animation='none';void e.getBoundingClientRect();e.style.animation=''});count()});
 var sides=document.querySelectorAll('.side,.closer');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.4});[].forEach.call(sides,function(x){io.observe(x)})}else{[].forEach.call(sides,function(x){x.classList.add('in')})}
