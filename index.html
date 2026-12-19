@@ -12,7 +12,22 @@
 <meta property="og:title" content="Kisara Wethmin | Data Science Portfolio">
 <meta property="og:description" content="Forecasting, explainable ML pipelines, document retrieval and dashboards by a Data Science undergraduate.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f2236'/%3E%3Ctext x='50' y='66' font-size='44' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EKW%3C/text%3E%3C/svg%3E">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+(function(){
+ var root=document.documentElement,mode='auto',url=new URL(location.href);
+ root.classList.add('js');
+ try{mode=localStorage.getItem('kw-motion')||'auto'}catch(e){}
+ var request=url.searchParams.get('motion');
+ if(['on','off','auto'].includes(request)){
+  mode=request;
+  try{localStorage.setItem('kw-motion',mode)}catch(e){}
+  url.searchParams.delete('motion');
+  try{history.replaceState(null,'',url.href)}catch(e){}
+ }
+ root.dataset.motion=mode;
+ root.classList.toggle('gentle',mode==='off'||(mode!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches));
+})();
+</script>
 <style>
 :root{--bg:#f7f9fb;--panel:#fff;--ink:#0f2236;--muted:#53667a;--line:#d5dee7;--teal:#0b7f70;--orange:#c85a14;--obs:#8a9bad;--btn:#0f2236;--btnt:#fff;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -245,19 +260,23 @@ article[id]{scroll-margin-top:12px}
  .mini{max-width:410px}
 }
 @media(max-width:360px){.hero .btn{font-size:13px;padding:10px}}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .hl>span,.late,.ln,.bar span{animation:none!important}
- .btn:hover,.check:hover{transform:none!important}
- .case h3{translate:none}
- .arrive{animation:fade .34s ease-out backwards}
- .js .side:before{transform:none;transition:none}
- .finale .wave{transition:none}
- .legend .replay{display:none}
-}
 
-
-
+html.gentle{scroll-behavior:auto}
+.gentle .hl>span,.gentle .late{animation:none}
+.gentle .btn:hover,.gentle .check:hover{transform:none}
+.gentle .case h3{translate:none}
+.gentle .arrive{animation:fade .52s ease-out backwards}
+.gentle .ln,.gentle .bar span{animation:fade .7s ease-out backwards}
+.js.gentle .side:before{transition:none}
+.gentle .finale .wave{transition:none}
+html[data-motion=off] *,html[data-motion=off] *::before{animation:none!important;transition:none!important}
+html[data-motion=off] .prog,html[data-motion=off] .replay{display:none}
+html[data-motion=off] .case h3:before{clip-path:none;background:none}
+html[data-motion=off] .helix{opacity:1!important}
+html:not(.gentle) .arrive{animation-duration:.78s}
+html:not(.gentle) .meter i{transform-origin:left;animation:grow 1.1s .2s ease-out backwards}
+html:not(.gentle) .lab li.arrive{animation-duration:.6s}
+@media print{.arrive{animation:none!important}}
 .compare:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;color:var(--muted)}
 .compare select{max-width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px}
 #benchmarkNote{font-size:13px;color:var(--muted);margin:8px 0}
@@ -398,7 +417,7 @@ c.textContent='Showing '+n+(n===1?' project':' projects');});});})();
 </script>
 <script>
 (function(){
-var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,p=document.getElementById('prog'),t=false,pct=document.getElementById('pct');
+var root=document.documentElement,rm=root.classList.contains('gentle'),p=document.getElementById('prog'),t=false,pct=document.getElementById('pct');
 var motion=matchMedia('(prefers-reduced-motion: reduce)');
 var helix=document.querySelector('.helix'),dots=helix.querySelectorAll('circle'),rungs=helix.querySelectorAll('path');
 var cases=Array.from(document.querySelectorAll('.case'));
@@ -457,21 +476,22 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.getAtt
 var reveal;
  if('IntersectionObserver' in window){
  reveal=new IntersectionObserver(function(entries){entries.forEach(function(entry){
- if(!entry.isIntersecting)return;
- var el=entry.target;reveal.unobserve(el);
- if(el.matches('.chart')){if(!rm&&run===0)document.getElementById('replay').click()}
- else el.classList.add('arrive');
- })},{threshold:.08});
+ var el=entry.target;
+ if(!entry.isIntersecting){el.classList.remove('arrive');return}
+ if(el.matches('.chart')){
+  if(!el.contains(document.activeElement)&&root.dataset.motion!=='off')document.getElementById('replay').click();
+ }else el.classList.add('arrive');
+ })},{threshold:0,rootMargin:'0px 0px -4% 0px'});
  document.querySelectorAll('.check').forEach(function(e,i){e.style.setProperty('--lag',i*65+'ms')});
- document.querySelectorAll('#about>div,.intro,.case,.chart,.check,.skills,.contact,.closing').forEach(function(e){reveal.observe(e)});
+ document.querySelectorAll('.proof a,#about>div,.intro,.case,.chart,.check,.lab>li,.skills>div,.contact,.closing').forEach(function(e){reveal.observe(e)});
 }
 
 document.getElementById('replay').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.ln,.bar span'),function(e){e.style.animation='none';void e.getBoundingClientRect();e.style.animation=''});count()});
 if(motion.addEventListener)motion.addEventListener('change',function(){
- rm=motion.matches;run++;pct.textContent=gain.toFixed(1);up();
+ if(root.dataset.motion!=='auto')return;rm=motion.matches;root.classList.toggle('gentle',rm);run++;pct.textContent=gain.toFixed(1);up();
 });
 var sides=document.querySelectorAll('.side,.closer');
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.4});[].forEach.call(sides,function(x){io.observe(x)})}else{[].forEach.call(sides,function(x){x.classList.add('in')})}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.4});[].forEach.call(sides,function(x){io.observe(x)})}else{[].forEach.call(sides,function(x){x.classList.add('in')})}
 })();
 </script>
 <script>
